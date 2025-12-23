@@ -1,0 +1,540 @@
+<html lang="ru"><head>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактивный урок: Алгоритмы и Исполнители</title>
+    
+    <!-- Local Assets -->
+    <link rel="stylesheet" href="css/google-fonts.css">
+    <link rel="stylesheet" href="css/material-symbols.css">
+    <link rel="stylesheet" href="css/tailwind.css">
+    
+
+    <style>
+        /* Core Styles */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f0f4f8;
+            color: #1f2937;
+            scroll-behavior: smooth;
+        }
+        
+        /* Notebook Effect */
+        .notebook-font {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            color: #1a202c;
+        }
+        .notebook-paper {
+            background-color: #fff9c4;
+            background-image: linear-gradient(#e1e1e1 1px, transparent 1px);
+            background-size: 100% 1.5rem;
+            border-left: 4px solid #ef4444;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+            line-height: 1.5rem;
+            padding: 1.5rem;
+            position: relative;
+        }
+        .notebook-paper::before {
+            content: 'ЗАПИШИ В ТЕТРАДЬ';
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            background: #ef4444;
+            color: white;
+            padding: 2px 8px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border-radius: 4px;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Quiz Styles */
+        input:checked + span {
+            color: #2563eb;
+            font-weight: bold;
+            border-color: #2563eb;
+            background-color: #eff6ff;
+        }
+        .option-label {
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+        .option-label:hover {
+            background-color: #f3f4f6;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width: 640px){.container{max-width:640px}}@media (min-width: 768px){.container{max-width:768px}}@media (min-width: 1024px){.container{max-width:1024px}}@media (min-width: 1280px){.container{max-width:1280px}}@media (min-width: 1536px){.container{max-width:1536px}}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.right-4{right:1rem}.top-4{top:1rem}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}.mb-16{margin-bottom:4rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mr-2{margin-right:0.5rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-2\.5{height:0.625rem}.h-24{height:6rem}.h-32{height:8rem}.h-48{height:12rem}.h-8{height:2rem}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-24{width:6rem}.w-32{width:8rem}.w-8{width:2rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.flex-grow{flex-grow:1}.-rotate-1{--tw-rotate:-1deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-move{cursor:move}.list-inside{list-style-position:inside}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-16 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(4rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(4rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-4{border-bottom-width:4px}.border-r{border-right-width:1px}.border-t-4{border-top-width:4px}.border-dashed{border-style:dashed}.border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254 / var(--tw-border-opacity, 1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-blue-500{--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235 / var(--tw-border-opacity, 1))}.border-gray-300{--tw-border-opacity:1;border-color:rgb(209 213 219 / var(--tw-border-opacity, 1))}.border-gray-700{--tw-border-opacity:1;border-color:rgb(55 65 81 / var(--tw-border-opacity, 1))}.border-green-500{--tw-border-opacity:1;border-color:rgb(34 197 94 / var(--tw-border-opacity, 1))}.border-indigo-500{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.border-purple-500{--tw-border-opacity:1;border-color:rgb(168 85 247 / var(--tw-border-opacity, 1))}.border-red-500{--tw-border-opacity:1;border-color:rgb(239 68 68 / var(--tw-border-opacity, 1))}.border-yellow-400{--tw-border-opacity:1;border-color:rgb(250 204 21 / var(--tw-border-opacity, 1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.bg-gray-200{--tw-bg-opacity:1;background-color:rgb(229 231 235 / var(--tw-bg-opacity, 1))}.bg-gray-300{--tw-bg-opacity:1;background-color:rgb(209 213 219 / var(--tw-bg-opacity, 1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.bg-gray-800{--tw-bg-opacity:1;background-color:rgb(31 41 55 / var(--tw-bg-opacity, 1))}.bg-gray-900{--tw-bg-opacity:1;background-color:rgb(17 24 39 / var(--tw-bg-opacity, 1))}.bg-green-500{--tw-bg-opacity:1;background-color:rgb(34 197 94 / var(--tw-bg-opacity, 1))}.bg-green-600{--tw-bg-opacity:1;background-color:rgb(22 163 74 / var(--tw-bg-opacity, 1))}.bg-purple-600{--tw-bg-opacity:1;background-color:rgb(147 51 234 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-yellow-400{--tw-bg-opacity:1;background-color:rgb(250 204 21 / var(--tw-bg-opacity, 1))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-blue-600{--tw-gradient-from:#2563eb var(--tw-gradient-from-position);--tw-gradient-to:rgb(37 99 235 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-indigo-700{--tw-gradient-to:#4338ca var(--tw-gradient-to-position)}.object-cover{object-fit:cover}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.text-left{text-align:left}.text-center{text-align:center}.align-middle{vertical-align:middle}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-light{font-weight:300}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-widest{letter-spacing:0.1em}.text-black{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175 / var(--tw-text-opacity, 1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.text-green-300{--tw-text-opacity:1;color:rgb(134 239 172 / var(--tw-text-opacity, 1))}.text-green-400{--tw-text-opacity:1;color:rgb(74 222 128 / var(--tw-text-opacity, 1))}.text-green-700{--tw-text-opacity:1;color:rgb(21 128 61 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-purple-700{--tw-text-opacity:1;color:rgb(126 34 206 / var(--tw-text-opacity, 1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.opacity-0{opacity:0}.opacity-20{opacity:0.2}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.drop-shadow-md{--tw-drop-shadow:drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.ease-in-out{transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1)}.hover\:translate-y-\[-5px\]:hover{--tw-translate-y:-5px;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:rotate-0:hover{--tw-rotate:0deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-105:hover{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-blue-50:hover{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-500:hover{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-green-500:hover{--tw-bg-opacity:1;background-color:rgb(34 197 94 / var(--tw-bg-opacity, 1))}.hover\:bg-green-600:hover{--tw-bg-opacity:1;background-color:rgb(22 163 74 / var(--tw-bg-opacity, 1))}.hover\:bg-green-700:hover{--tw-bg-opacity:1;background-color:rgb(21 128 61 / var(--tw-bg-opacity, 1))}.hover\:bg-purple-500:hover{--tw-bg-opacity:1;background-color:rgb(168 85 247 / var(--tw-bg-opacity, 1))}.hover\:bg-red-500:hover{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.hover\:bg-yellow-300:hover{--tw-bg-opacity:1;background-color:rgb(253 224 71 / var(--tw-bg-opacity, 1))}@media (min-width: 640px){.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 768px){.md\:w-1\/2{width:50%}.md\:w-1\/3{width:33.333333%}.md\:w-2\/3{width:66.666667%}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:text-2xl{font-size:1.5rem;line-height:2rem}.md\:text-5xl{font-size:3rem;line-height:1}}@media (min-width: 1024px){.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}}</style></head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white shadow-lg relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <img src="images/headers.png" alt="Hero Background" class="w-full h-full object-cover">
+        </div>
+        <div class="container mx-auto px-4 py-12 relative z-10 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 drop-shadow-md">Понятие алгоритма. Исполнители</h1>
+            <p class="text-xl md:text-2xl font-light">Интерактивный урок для 8 класса</p>
+            <div class="mt-8">
+                <a href="#start" class="bg-yellow-400 text-blue-900 font-bold py-3 px-8 rounded-full shadow-lg hover:bg-yellow-300 transition transform hover:scale-105 inline-block">Начать урок</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="start" class="container mx-auto px-4 py-8 flex-grow space-y-16">
+        
+        <!-- Intro -->
+        <section class="max-w-4xl mx-auto text-center fade-in">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Введение</h2>
+            <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                Сегодня мы погрузимся в мир алгоритмов — основу всего цифрового мира. От рецепта чая до запуска ракеты — всё это алгоритмы. Приготовь ручку и тетрадь, тебе предстоит записать важные определения!
+            </p>
+            <img src="images/введение.png" alt="Введение" class="rounded-xl shadow-md mx-auto w-full md:w-2/3">
+        </section>
+
+        <!-- Block 1: Definition & Tea Game -->
+        <section class="max-w-4xl mx-auto bg-white rounded-xl shadow-md p-8 fade-in border-t-4 border-blue-500">
+            <div class="flex flex-col md:flex-row items-center gap-8">
+                <div class="md:w-1/2">
+                    <h3 class="text-2xl font-bold text-blue-700 mb-4">Что такое алгоритм?</h3>
+                    <p class="mb-4">
+                        Представь, что ты готовишь чай. Ты не можешь сначала налить кипяток, а потом включить чайник. Порядок важен.
+                    </p>
+                    <p class="mb-6">
+                        <strong>Алгоритм</strong> — это точная последовательность действий, которая шаг за шагом приводит к цели.
+                    </p>
+                    <div class="notebook-paper transform -rotate-1 hover:rotate-0 transition duration-300">
+                        <p class="notebook-font">Алгоритм — это последовательность однозначных и понятных инструкций, приводящая к результату за конечное число шагов.</p>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex flex-col items-center">
+                    <h4 class="font-bold text-gray-600 mb-2">Мини-игра: "Завари чай"</h4>
+                    <p class="text-sm text-gray-500 mb-4">Перетащи шаги в правильном порядке:</p>
+                    <div id="tea-game" class="w-full bg-gray-100 p-4 rounded-lg space-y-2">
+                        <!-- Items injected by JS -->
+                        
+                        
+                        
+                        
+                        
+                    <div class="tea-step cursor-move bg-white p-3 rounded shadow border border-gray-200 hover:bg-blue-50" draggable="true" data-order="4">4. Добавить сахар</div><div class="tea-step cursor-move bg-white p-3 rounded shadow border border-gray-200 hover:bg-blue-50" draggable="true" data-order="1">1. Вскипятить воду</div><div class="tea-step cursor-move bg-white p-3 rounded shadow border border-gray-200 hover:bg-blue-50" draggable="true" data-order="2">2. Положить пакетик в чашку</div><div class="tea-step cursor-move bg-white p-3 rounded shadow border border-gray-200 hover:bg-blue-50" draggable="true" data-order="3">3. Налить кипяток</div><div class="tea-step cursor-move bg-white p-3 rounded shadow border border-gray-200 hover:bg-blue-50" draggable="true" data-order="5">5. Чай готов!</div></div>
+                    <button onclick="checkTeaOrder()" class="mt-4 bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition">Проверить</button>
+                    <p id="tea-result" class="mt-2 font-bold"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Block 2: Properties -->
+        <section class="max-w-5xl mx-auto fade-in">
+            <h3 class="text-2xl font-bold text-center text-gray-800 mb-8">4 Главных свойства алгоритма</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-lg border-b-4 border-indigo-500 hover:translate-y-[-5px] transition">
+                    <div class="text-4xl mb-4 text-center">🔢</div>
+                    <h4 class="text-xl font-bold text-indigo-700 mb-2 text-center">Дискретность</h4>
+                    <p class="text-sm text-gray-600">Алгоритм разбит на отдельные шаги.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg border-b-4 border-purple-500 hover:translate-y-[-5px] transition">
+                    <div class="text-4xl mb-4 text-center">🎯</div>
+                    <h4 class="text-xl font-bold text-purple-700 mb-2 text-center">Определённость</h4>
+                    <p class="text-sm text-gray-600">Каждая команда понятна однозначно.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg border-b-4 border-green-500 hover:translate-y-[-5px] transition">
+                    <div class="text-4xl mb-4 text-center">🏁</div>
+                    <h4 class="text-xl font-bold text-green-700 mb-2 text-center">Результативность</h4>
+                    <p class="text-sm text-gray-600">Алгоритм должен приводить к результату.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-lg border-b-4 border-red-500 hover:translate-y-[-5px] transition">
+                    <div class="text-4xl mb-4 text-center">🛑</div>
+                    <h4 class="text-xl font-bold text-red-700 mb-2 text-center">Конечность</h4>
+                    <p class="text-sm text-gray-600">Алгоритм должен когда-то закончиться.</p>
+                </div>
+            </div>
+            <div class="mt-8 max-w-2xl mx-auto">
+                <div class="notebook-paper">
+                    <p class="notebook-font text-center">Свойства алгоритма:</p>
+                    <ul class="notebook-font list-disc list-inside">
+                        <li>Дискретность (пошаговость)</li>
+                        <li>Определённость (точность)</li>
+                        <li>Результативность (наличие итога)</li>
+                        <li>Конечность (завершится)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Block 3: Executors -->
+        <section class="max-w-4xl mx-auto bg-white rounded-xl shadow-md p-8 fade-in">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6">Исполнители алгоритмов</h3>
+            <div class="flex flex-col md:flex-row items-start gap-8">
+                <div class="md:w-2/3">
+                    <p class="mb-4 text-lg">
+                        Сам по себе алгоритм — это просто текст. Чтобы он заработал, нужен <strong>Исполнитель</strong>.
+                    </p>
+                    <p class="mb-4">
+                        Исполнитель — это объект (человек, устройство, программа), который умеет выполнять команды алгоритма.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-6">
+                        <div class="text-center">
+                            <img src="images/человек.png" alt="Человек" class="w-24 h-24 mx-auto rounded-full object-cover mb-2 border-2 border-blue-200">
+                            <p class="font-bold">Человек</p>
+                            <p class="text-xs text-gray-500">Понимает сложные и нечеткие команды</p>
+                        </div>
+                        <div class="text-center">
+                            <img src="images/устройство.png" alt="Устройство" class="w-24 h-24 mx-auto rounded-full object-cover mb-2 border-2 border-blue-200">
+                            <p class="font-bold">Устройство</p>
+                            <p class="text-xs text-gray-500">Только четкие команды из СКИ</p>
+                        </div>
+                        <div class="text-center">
+                            <img src="images/программа.png" alt="Программа" class="w-24 h-24 mx-auto rounded-full object-cover mb-2 border-2 border-blue-200">
+                            <p class="font-bold">Программа</p>
+                            <p class="text-xs text-gray-500">Обрабатывает данные</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/3">
+                    <div class="notebook-paper h-full flex flex-col justify-center">
+                        <p class="notebook-font">Исполнитель — это тот, кто выполняет алгоритм. У каждого исполнителя есть свой набор команд (СКИ).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Block 4: Robot Simulator -->
+        <section class="max-w-5xl mx-auto fade-in">
+            <div class="bg-gray-800 rounded-xl shadow-2xl overflow-hidden text-white">
+                <div class="bg-gray-900 p-4 border-b border-gray-700 flex justify-between items-center">
+                    <h3 class="text-xl font-mono text-green-400"><span class="material-symbols-outlined align-middle mr-2">terminal</span>Лаборатория Робота</h3>
+                    <span class="text-xs text-gray-500 uppercase tracking-widest">Симулятор v1.0</span>
+                </div>
+                <div class="flex flex-col md:flex-row">
+                    <div class="p-6 md:w-1/3 border-r border-gray-700 flex flex-col gap-4">
+                        <p class="text-sm text-gray-300">Робот понимает только ограниченный набор команд.</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="addCommand('FORWARD')" class="bg-blue-600 hover:bg-blue-500 py-2 rounded font-mono text-sm transition">ВПЕРЁД</button>
+                            <button onclick="addCommand('RIGHT')" class="bg-purple-600 hover:bg-purple-500 py-2 rounded font-mono text-sm transition">НАПРАВО</button>
+                        </div>
+                        <div id="code-display" class="bg-black p-4 rounded font-mono text-green-300 text-sm h-48 overflow-y-auto">
+                            // Программа пуста
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="runRobot()" class="flex-1 bg-green-600 hover:bg-green-500 py-2 rounded font-bold transition">ЗАПУСК</button>
+                            <button onclick="clearProgram()" class="px-4 bg-red-600 hover:bg-red-500 rounded transition"><span class="material-symbols-outlined">delete</span></button>
+                        </div>
+                    </div>
+                    <div class="p-6 md:w-2/3 bg-gray-100 flex items-center justify-center relative">
+                        <canvas id="robotCanvas" width="400" height="400" class="bg-white shadow-inner rounded border border-gray-300"></canvas>
+                        <div id="robotSprite" class="absolute w-8 h-8 transition-all duration-500 ease-in-out" style="top: 200px; left: 200px; transform: translate(-50%, -50%);">
+                            <span class="material-symbols-outlined text-4xl text-blue-600" style="display:block; transform: rotate(0deg);">smart_toy</span>
+                        </div>
+                        <div id="robot-message" class="absolute top-4 right-4 bg-white text-black p-2 rounded shadow opacity-0 transition"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Block 5: Quiz -->
+        <section id="quiz-section" class="max-w-3xl mx-auto bg-white rounded-xl shadow-lg p-8 mb-16 fade-in border-t-4 border-yellow-400">
+            <h2 class="text-3xl font-bold text-center mb-6">Итоговая проверка знаний</h2>
+            
+            <!-- 1. Start Screen -->
+            <div id="quiz-start-screen" class="max-w-md mx-auto text-center">
+                <p class="text-gray-600 mb-6">Тест состоит из 8 вопросов. Вернуться назад нельзя.</p>
+                <div class="bg-blue-50 p-6 rounded-lg border border-blue-100 shadow-sm text-left">
+                    <h3 class="text-xl font-bold mb-4 text-blue-800 text-center">Регистрация</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Имя</label>
+                            <input type="text" id="first-name" placeholder="Иван" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700">Фамилия</label>
+                            <input type="text" id="last-name" placeholder="Иванов" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm p-2 border">
+                        </div>
+                        <button onclick="startQuiz()" class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition">Начать тест</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Active Screen -->
+            <div id="quiz-active-screen" class="hidden">
+                <div class="flex justify-between items-center mb-4 text-sm text-gray-500">
+                    <span id="student-name-display" class="font-bold text-blue-800"></span>
+                    <span id="question-progress"></span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2.5 mb-6">
+                    <div id="progress-bar-fill" class="bg-blue-600 h-2.5 rounded-full" style="width: 0%"></div>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg border border-gray-200 mb-6">
+                    <h3 id="question-text" class="text-xl font-bold mb-6 text-gray-800"></h3>
+                    <div id="options-container" class="space-y-3"></div>
+                </div>
+                <button onclick="nextQuestion()" class="w-full bg-green-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-green-700 transition shadow-md">Ответить и продолжить</button>
+            </div>
+
+            <!-- 3. Result Screen -->
+            <div id="quiz-result-screen" class="hidden text-center p-6 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300">
+                <h3 class="text-2xl font-bold mb-2">Тест завершен</h3>
+                <p id="final-student-name" class="text-gray-600 mb-4 font-medium"></p>
+                <div id="grade-circle" class="w-32 h-32 mx-auto rounded-full flex items-center justify-center text-5xl font-bold text-white mb-4 shadow-lg bg-gray-300">?</div>
+                <p id="grade-text" class="text-lg text-gray-700 font-bold"></p>
+                <p id="grade-detail" class="text-sm text-gray-500 mt-2"></p>
+                <p id="send-status" class="text-xs text-gray-400 mt-2"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-gray-400 py-6 text-center">
+        <p>© 2025 Интерактивный урок информатики</p>
+    </footer>
+
+    <!-- Application Script -->
+    <script>
+        // --- TEA GAME ---
+        const teaContainer = document.getElementById('tea-game');
+        let teaSteps = Array.from(document.querySelectorAll('.tea-step'));
+        let draggedItem = null;
+
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+        
+        // Shuffle on load
+        shuffle(teaSteps);
+        teaSteps.forEach(step => teaContainer.appendChild(step));
+
+        teaSteps.forEach(step => {
+            step.addEventListener('dragstart', () => { draggedItem = step; setTimeout(() => step.style.display = 'none', 0); });
+            step.addEventListener('dragend', () => { setTimeout(() => step.style.display = 'block', 0); draggedItem = null; });
+            step.addEventListener('dragover', (e) => e.preventDefault());
+            step.addEventListener('dragenter', (e) => { e.preventDefault(); step.style.border = '2px dashed #3b82f6'; });
+            step.addEventListener('dragleave', () => { step.style.border = '1px solid #e5e7eb'; });
+            step.addEventListener('drop', () => {
+                step.style.border = '1px solid #e5e7eb';
+                if (step !== draggedItem) {
+                    let all = Array.from(teaContainer.querySelectorAll('.tea-step'));
+                    let currIdx = all.indexOf(step);
+                    let dragIdx = all.indexOf(draggedItem);
+                    if (currIdx > dragIdx) teaContainer.insertBefore(draggedItem, step.nextSibling);
+                    else teaContainer.insertBefore(draggedItem, step);
+                }
+            });
+        });
+
+        function checkTeaOrder() {
+            const current = Array.from(teaContainer.querySelectorAll('.tea-step')).map(el => el.getAttribute('data-order'));
+            const isCorrect = current.every((val, i) => val === String(i + 1));
+            const res = document.getElementById('tea-result');
+            if (isCorrect) {
+                res.textContent = "✅ Отлично! Чай приготовлен правильно.";
+                res.className = "mt-2 font-bold text-green-600";
+            } else {
+                res.textContent = "❌ Что-то не так. Попробуй ещё раз!";
+                res.className = "mt-2 font-bold text-red-600";
+            }
+        }
+
+        // --- ROBOT SIMULATOR ---
+        let program = [];
+        const codeDisplay = document.getElementById('code-display');
+        const canvas = document.getElementById('robotCanvas');
+        const ctx = canvas.getContext('2d');
+        const robotSprite = document.getElementById('robotSprite');
+        const robotMsg = document.getElementById('robot-message');
+        let robotX = 200, robotY = 200, robotAngle = 0;
+        const stepSize = 50;
+
+        function drawGrid() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = '#e5e7eb';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= canvas.width; i += stepSize) {
+                ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, canvas.height); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(canvas.width, i); ctx.stroke();
+            }
+        }
+        drawGrid();
+
+        function updateRobotVisuals() {
+            robotSprite.style.left = robotX + 'px';
+            robotSprite.style.top = robotY + 'px';
+            robotSprite.querySelector('span').style.transform = `rotate(${robotAngle}deg)`;
+        }
+
+        function addCommand(cmd) { program.push(cmd); renderCode(); }
+        function renderCode() {
+            codeDisplay.innerHTML = program.length ? program.map((c, i) => `<div class="${c==='FORWARD'?'text-blue-300':'text-purple-300'}">${i+1}. ${c==='FORWARD'?'ИДТИ(1)':'ПОВЕРНУТЬ()'}</div>`).join('') : '<span class="text-gray-500">// Пусто</span>';
+            codeDisplay.scrollTop = codeDisplay.scrollHeight;
+        }
+        function clearProgram() { program = []; renderCode(); resetRobot(); }
+        function resetRobot() { robotX = 200; robotY = 200; robotAngle = 0; drawGrid(); updateRobotVisuals(); robotMsg.style.opacity = '0'; }
+
+        async function runRobot() {
+            resetRobot();
+            if (!program.length) { robotMsg.textContent = "Нет команд!"; robotMsg.style.opacity = '1'; return; }
+            ctx.beginPath(); ctx.moveTo(robotX, robotY); ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 3;
+            for (let cmd of program) {
+                await new Promise(r => setTimeout(r, 500));
+                if (cmd === 'FORWARD') {
+                    let nx = robotX, ny = robotY;
+                    if (robotAngle === 0) ny -= stepSize;
+                    else if (robotAngle === 90) nx += stepSize;
+                    else if (robotAngle === 180) ny += stepSize;
+                    else if (robotAngle === 270) nx -= stepSize;
+
+                    if (nx < 0 || nx > canvas.width || ny < 0 || ny > canvas.height) {
+                        robotMsg.textContent = "Стена!"; robotMsg.style.opacity = '1'; break;
+                    }
+                    ctx.lineTo(nx, ny); ctx.stroke();
+                    robotX = nx; robotY = ny; updateRobotVisuals();
+                } else if (cmd === 'RIGHT') {
+                    robotAngle = (robotAngle + 90) % 360; updateRobotVisuals();
+                }
+            }
+            await new Promise(r => setTimeout(r, 500));
+            robotMsg.textContent = "Готово!"; robotMsg.style.opacity = '1';
+        }
+
+        // --- QUIZ LOGIC ---
+        const quizData = [
+            { q: "Что такое алгоритм?", opts: [
+                {t: "Список покупок", v: "wrong"}, {t: "Последовательность команд", v: "correct"}, {t: "Набор чисел", v: "wrong"}
+            ]},
+            { q: "Свойство, означающее завершение алгоритма:", opts: [
+                {t: "Дискретность", v: "wrong"}, {t: "Конечность", v: "correct"}, {t: "Понятность", v: "wrong"}
+            ]},
+            { q: "Дискретность означает:", opts: [
+                {t: "Разбиение на шаги", v: "correct"}, {t: "Бесконечность", v: "wrong"}, {t: "Сложность", v: "wrong"}
+            ]},
+            { q: "Кто НЕ исполнитель?", opts: [
+                {t: "Камень", v: "correct"}, {t: "Компьютер", v: "wrong"}, {t: "Человек", v: "wrong"}
+            ]},
+            { q: "Реакция на неизвестную команду:", opts: [
+                {t: "Выполнит", v: "wrong"}, {t: "Ошибка / Отказ", v: "correct"}, {t: "Пропустит", v: "wrong"}
+            ]},
+            { q: "Почему человек универсален?", opts: [
+                {t: "Может обучаться", v: "correct"}, {t: "Быстрый", v: "wrong"}, {t: "Без ошибок", v: "wrong"}
+            ]},
+            { q: "Свойство однозначности команд:", opts: [
+                {t: "Определённость", v: "correct"}, {t: "Результативность", v: "wrong"}, {t: "Массовость", v: "wrong"}
+            ]},
+            { q: "Что НЕ является алгоритмом?", opts: [
+                {t: "Рецепт", v: "wrong"}, {t: "Инструкция", v: "wrong"}, {t: "Хаос облаков", v: "correct"}
+            ]}
+        ];
+
+        // Конфиг: вставьте URL веб-приложения Google Apps Script
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxXOMLf_lWeDQ4lcFSmo2BgIANU5vC1bdHGSIzLzRk8jz0qlRzSeTRAB0c1f3qcfl5pQw/exec";
+
+        let currQ = 0, score = 0, studName = "";
+        let firstName = "", lastName = "", gradeValue = null;
+
+        function startQuiz() {
+            firstName = document.getElementById('first-name').value.trim();
+            lastName = document.getElementById('last-name').value.trim();
+            if(!firstName || !lastName) { alert("Введите имя!"); return; }
+            studName = lastName + " " + firstName;
+            document.getElementById('student-name-display').textContent = studName;
+            document.getElementById('quiz-start-screen').classList.add('hidden');
+            document.getElementById('quiz-active-screen').classList.remove('hidden');
+            loadQ(0);
+        }
+
+        function loadQ(idx) {
+            const d = quizData[idx];
+            document.getElementById('question-text').textContent = (idx+1) + ". " + d.q;
+            document.getElementById('question-progress').textContent = `Вопрос ${idx+1}/${quizData.length}`;
+            document.getElementById('progress-bar-fill').style.width = ((idx/quizData.length)*100) + "%";
+            
+            const cont = document.getElementById('options-container');
+            cont.innerHTML = "";
+            d.opts.forEach(o => {
+                const lbl = document.createElement('label');
+                lbl.className = "option-label flex items-center space-x-3 cursor-pointer p-4 rounded-lg border border-gray-200 bg-white shadow-sm hover:shadow-md";
+                lbl.innerHTML = `<input type="radio" name="ans" value="${o.v}" class="w-5 h-5 text-blue-600"><span class="text-gray-700 text-lg">${o.t}</span>`;
+                cont.appendChild(lbl);
+            });
+        }
+
+        function nextQuestion() {
+            const sel = document.querySelector('input[name="ans"]:checked');
+            if(!sel) { alert("Выберите ответ!"); return; }
+            if(sel.value === 'correct') score++;
+            currQ++;
+            if(currQ < quizData.length) loadQ(currQ);
+            else finishQuiz();
+        }
+
+        function finishQuiz() {
+            document.getElementById('quiz-active-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.remove('hidden');
+            let grade = 2, color = 'bg-red-500', msg = "Плохо";
+            if(score===8) { grade=5; color='bg-green-500'; msg="Отлично!"; }
+            else if(score>=6) { grade=4; color='bg-blue-500'; msg="Хорошо"; }
+            else if(score>=4) { grade=3; color='bg-yellow-500'; msg="Удовл."; }
+            
+            gradeValue = grade;
+            const c = document.getElementById('grade-circle');
+            c.textContent = grade;
+            c.className = `w-32 h-32 mx-auto rounded-full flex items-center justify-center text-5xl font-bold text-white mb-4 shadow-lg animate-bounce ${color}`;
+            document.getElementById('final-student-name').textContent = studName;
+            document.getElementById('grade-text').textContent = msg;
+            document.getElementById('grade-detail').textContent = `${score} из ${quizData.length}`;
+
+            sendResults();
+        }
+
+        async function sendResults() {
+            const statusEl = document.getElementById('send-status');
+            if (!GOOGLE_SCRIPT_URL) {
+                statusEl.textContent = "❗ Укажите адрес Google Apps Script в константе GOOGLE_SCRIPT_URL.";
+                statusEl.className = "text-xs text-red-600 mt-2";
+                return;
+            }
+            statusEl.textContent = "Отправка результатов...";
+            statusEl.className = "text-xs text-gray-500 mt-2";
+
+            const payload = {
+                firstName,
+                lastName,
+                fullName: studName,
+                grade: gradeValue,
+                score,
+                total: quizData.length,
+                timestamp: new Date().toISOString()
+            };
+
+            try {
+                // Используем no-cors + text/plain, чтобы не срабатывал preflight и не блокировался CORS
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify(payload)
+                });
+                // Ответ будет "opaque", подтверждения нет, но запрос ушёл
+                statusEl.textContent = "✅ Запрос отправлен (no-cors). Проверьте Google Sheets.";
+                statusEl.className = "text-xs text-green-600 mt-2";
+            } catch (err) {
+                statusEl.textContent = "⚠️ Не удалось отправить. Проверьте URL/доступ.";
+                statusEl.className = "text-xs text-red-600 mt-2";
+                console.error(err);
+            }
+        }
+
+    </script>
+
+
+</body></html>
